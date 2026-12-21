@@ -14,17 +14,17 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Import the reviewed source archive once
+      - name: Import the reviewed photography edition once
         shell: bash
         run: |
           set -euo pipefail
-          if [[ -f persona-source.zip ]]; then
-            echo '46ca71b2c981f6a56fb4d8f7c173ab533413380dd10e6d814a6702b009cf5900  persona-source.zip' | sha256sum --check
+          if [[ -f persona-v2-source.zip ]]; then
+            echo 'ac6d907ba01d11314b99a5af533534993adb399bf04c4f34ed5b471888950e94  persona-v2-source.zip' | sha256sum --check
             python3 - <<'PYTHON'
           from pathlib import Path
           import zipfile
-          allowed = {'DESIGN.md','assets/fonts/Golos-OFL.txt','assets/fonts/literata-italic.woff2','app.js','index.html','assets/fonts/literata.woff2','assets/fonts/golos.woff2','styles.css','CHANGELOG.md','assets/mark.svg','.nojekyll','ASSETS.md','assets/fonts/Literata-OFL.txt','AGENTS.md','README.md','assets/strands.svg'}
-          with zipfile.ZipFile('persona-source.zip') as archive:
+          allowed = {'AGENTS.md','ASSETS.md','CHANGELOG.md','DESIGN.md','README.md','app.js','build.py','index.html','index.template.html','photos.json','styles.css','assets/photo/blonde-1280.webp','assets/photo/blonde-640.webp','assets/photo/bob-1280.webp','assets/photo/bob-640.webp','assets/photo/cover-1280.webp','assets/photo/cover-640.webp','assets/photo/curl-1280.webp','assets/photo/curl-640.webp','assets/photo/process-1280.webp','assets/photo/process-640.webp'}
+          with zipfile.ZipFile('persona-v2-source.zip') as archive:
               names = archive.namelist()
               if set(names) != allowed or len(names) != len(allowed):
                   raise SystemExit('Unexpected source archive paths')
@@ -35,19 +35,22 @@ jobs:
                   file.parent.mkdir(parents=True, exist_ok=True)
                   file.write_bytes(archive.read(item))
           PYTHON
+            cp index.html /tmp/persona-reviewed.html
+            python3 build.py
+            cmp index.html /tmp/persona-reviewed.html
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git rm persona-source.zip
-            git add index.html styles.css app.js README.md AGENTS.md DESIGN.md CHANGELOG.md ASSETS.md .nojekyll assets
-            git commit -m "Import reviewed Persona demonstration site"
+            git rm persona-v2-source.zip assets/strands.svg
+            git add AGENTS.md ASSETS.md CHANGELOG.md DESIGN.md README.md app.js build.py index.html index.template.html photos.json styles.css assets/photo
+            git commit -m "Publish Persona art direction and licensed photo portfolio"
             git push origin HEAD:main
           fi
       - name: Stage static demo
         run: |
+          python3 build.py
           node --check app.js
           grep -q 'noindex, nofollow' index.html
           test -s styles.css
-          test -s assets/strands.svg
           mkdir _site
           cp index.html styles.css app.js .nojekyll _site/
           cp -a assets _site/
