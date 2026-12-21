@@ -21,6 +21,7 @@
     event.preventDefault(); opener = work; render(i); dialog.showModal(); close.focus({preventScroll:true});
   }));
   close.addEventListener('click', () => dialog.close());
+  dialog.querySelector('.dialog-contact')?.addEventListener('click', () => { opener = null; dialog.close(); });
   prev?.addEventListener('click', () => { if (works.length > 1) render(current - 1); });
   next?.addEventListener('click', () => { if (works.length > 1) render(current + 1); });
   dialog.addEventListener('keydown', event => {

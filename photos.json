@@ -1,0 +1,38 @@
+{
+  "cover": {
+    "id": "cover", "kind": "stock", "rights": "confirmed",
+    "alt": "Светлые волнистые волосы со спины; рука поправляет пряди",
+    "title": "Светлые волосы, мягкая волна", "author": "cottonbro studio", "platform": "Pexels", "license": "https://www.pexels.com/legal-pages/license/",
+    "source": "https://www.pexels.com/photo/photo-of-a-person-s-hand-touching-blond-hair-7440131/"
+  },
+  "gallery": [
+    {
+      "id": "blonde", "kind": "stock", "rights": "confirmed",
+      "alt": "Длинные светлые волосы со спины, волна по длине",
+      "title": "Светлая длина", "note": "Мягкая волна и светлые пряди от корней до кончиков.",
+      "author": "Alexander Mass", "platform": "Pexels", "license": "https://www.pexels.com/legal-pages/license/",
+      "source": "https://www.pexels.com/photo/elegant-blonde-hair-in-modern-indoor-setting-31052908/"
+    },
+    {
+      "id": "curl", "kind": "stock", "rights": "confirmed",
+      "alt": "Тёмно-каштановые кудри, собранные частично, вид со спины",
+      "title": "Каштановые кудри", "note": "Выраженная текстура и объём по всей длине.",
+      "author": "cottonbro studio", "platform": "Pexels", "license": "https://www.pexels.com/legal-pages/license/",
+      "source": "https://www.pexels.com/photo/back-view-of-a-woman-with-brown-curly-hair-7762473/"
+    },
+    {
+      "id": "bob", "kind": "stock", "rights": "confirmed",
+      "alt": "Прямое каштановое каре с чётким срезом, вид со спины",
+      "title": "Ровный срез", "note": "Гладкое каре с чёткой линией по нижнему краю.",
+      "author": "Lu (lucaakalu)", "platform": "Unsplash", "license": "https://unsplash.com/license",
+      "source": "https://unsplash.com/photos/womans-sleek-brown-bob-haircut-from-behind-TcWwRcf92GY"
+    }
+  ],
+  "process": {
+    "id": "process", "kind": "stock", "rights": "confirmed",
+    "alt": "Руки мастера отделяют прядь тёмных волос на фольге",
+    "title": "Работа с отдельными прядями",
+    "author": "Doğan Alpaslan Demir", "platform": "Pexels", "license": "https://www.pexels.com/legal-pages/license/",
+    "source": "https://www.pexels.com/photo/close-up-of-hair-coloring-process-in-salon-29546551/"
+  }
+}
