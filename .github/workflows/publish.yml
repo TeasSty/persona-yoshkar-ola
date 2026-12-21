@@ -1,0 +1,69 @@
+name: Publish Persona demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: persona-pages
+  cancel-in-progress: false
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import the reviewed source archive once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -f persona-source.zip ]]; then
+            echo '46ca71b2c981f6a56fb4d8f7c173ab533413380dd10e6d814a6702b009cf5900  persona-source.zip' | sha256sum --check
+            python3 - <<'PYTHON'
+          from pathlib import Path
+          import zipfile
+          allowed = {'DESIGN.md','assets/fonts/Golos-OFL.txt','assets/fonts/literata-italic.woff2','app.js','index.html','assets/fonts/literata.woff2','assets/fonts/golos.woff2','styles.css','CHANGELOG.md','assets/mark.svg','.nojekyll','ASSETS.md','assets/fonts/Literata-OFL.txt','AGENTS.md','README.md','assets/strands.svg'}
+          with zipfile.ZipFile('persona-source.zip') as archive:
+              names = archive.namelist()
+              if set(names) != allowed or len(names) != len(allowed):
+                  raise SystemExit('Unexpected source archive paths')
+              for item in archive.infolist():
+                  if item.file_size > 1_000_000 or item.is_dir() or item.flag_bits & 1:
+                      raise SystemExit('Unexpected source archive entry')
+                  file = Path(item.filename)
+                  file.parent.mkdir(parents=True, exist_ok=True)
+                  file.write_bytes(archive.read(item))
+          PYTHON
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git rm persona-source.zip
+            git add index.html styles.css app.js README.md AGENTS.md DESIGN.md CHANGELOG.md ASSETS.md .nojekyll assets
+            git commit -m "Import reviewed Persona demonstration site"
+            git push origin HEAD:main
+          fi
+      - name: Stage static demo
+        run: |
+          node --check app.js
+          grep -q 'noindex, nofollow' index.html
+          test -s styles.css
+          test -s assets/strands.svg
+          mkdir _site
+          cp index.html styles.css app.js .nojekyll _site/
+          cp -a assets _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
